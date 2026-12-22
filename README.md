@@ -73,6 +73,28 @@ chmod +x disk_monitor.sh
 6. If disk usage reaches or exceeds 80%, a warning message is displayed.
 7. Otherwise, it displays that disk usage is normal.
 
+## Automation with Cron
+
+The script runs automatically every hour using a cron job, and the results are saved to a log file.
+
+Open the crontab:
+
+```bash
+crontab -e
+```
+
+Add this line, replacing the path with your own:
+
+```cron
+0 * * * * /home/username/disk-monitoring/disk_monitor.sh >> /home/username/disk-monitoring/disk_monitor.log 2>&1
+```
+
+View the log:
+
+```bash
+tail disk_monitor.log
+```
+
 ## Sample Output
 
 ```text
@@ -103,9 +125,6 @@ Through this project, I gained practical experience in:
 - Basic server resource monitoring.
 
 ## Future Improvements
-
-- Automate script execution using Cron Jobs.
-- Generate disk monitoring log files.
 - Implement email notifications for disk usage alerts.
 - Monitor multiple disk partitions.
 - Add configurable warning thresholds.
